@@ -45,6 +45,14 @@ def _targets_keyboard(lang: str, groups: list[Group], selected: set[int], pin: b
     kb.button(text=f"{mark}{t(lang, 'ann_all', n=len(groups))}", callback_data=AnnCb(action="all"))
     sizes.append(1)
 
+    # Uzbek and Russian classes (by the group's language), when the school has both.
+    by_lang = [{g.chat_id for g in groups if (g.lang == "ru") == bool(ru)} for ru in (0, 1)]
+    if all(by_lang):
+        for ru, ids in enumerate(by_lang):
+            mark = "✅ " if ids <= selected else ""
+            kb.button(text=f"{mark}{t(lang, 'ann_lang_ru' if ru else 'ann_lang_uz', n=len(ids))}", callback_data=AnnCb(action="lang", value=ru))
+        sizes.append(2)
+
     grades = sorted({g.grade for g in groups if g.grade})
     for grade in grades:
         ids = {g.chat_id for g in groups if g.grade == grade}
@@ -206,6 +214,9 @@ async def on_targets(
     if action == "all":
         all_ids = {g.chat_id for g in groups}
         selected = set() if all_ids <= selected else all_ids
+    elif action == "lang":
+        ids = {g.chat_id for g in groups if (g.lang == "ru") == bool(callback_data.value)}
+        selected = selected - ids if ids <= selected else selected | ids
     elif action == "grade":
         ids = {g.chat_id for g in groups if g.grade == callback_data.value}
         selected = selected - ids if ids <= selected else selected | ids

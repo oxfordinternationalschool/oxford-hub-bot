@@ -907,6 +907,8 @@ TEXTS: dict[str, dict[str, str]] = {
         "en": "Which groups should get it? Selected: <b>{n}</b>",
     },
     "ann_all": {"uz": "🏫 Hammasi ({n})", "ru": "🏫 Все ({n})", "en": "🏫 All ({n})"},
+    "ann_lang_uz": {"uz": "🇺🇿 O'zbek sinflar ({n})", "ru": "🇺🇿 Узбекские классы ({n})", "en": "🇺🇿 Uzbek classes ({n})"},
+    "ann_lang_ru": {"uz": "🇷🇺 Rus sinflar ({n})", "ru": "🇷🇺 Русские классы ({n})", "en": "🇷🇺 Russian classes ({n})"},
     "ann_grade": {"uz": "{grade}-sinflar", "ru": "{grade}-е классы", "en": "Grade {grade}"},
     "ann_pin_on": {"uz": "📌 Pin qilish: ✅ ha", "ru": "📌 Закрепить: ✅ да", "en": "📌 Pin: ✅ yes"},
     "ann_pin_off": {"uz": "📌 Pin qilish: yo'q", "ru": "📌 Закрепить: нет", "en": "📌 Pin: no"},

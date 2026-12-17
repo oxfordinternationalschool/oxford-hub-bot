@@ -165,3 +165,21 @@ async def test_someone_without_a_role_is_told_the_bot_is_for_staff(h):
     text = h.api.sent(9)[-1].text
     assert "sinfingiz guruhida" in text and "xodim" not in text
     assert "ID" not in text and "/help" not in text
+
+
+async def test_announcement_to_russian_classes(h):
+    await setup_school(h)
+    await h.bot_added(-1009999, ADMIN, title="9-A sinf")
+    async with h.sessionmaker() as s:
+        from bot.db.models import Group
+        (await s.get(Group, -1009999)).lang = "ru"
+        await s.commit()
+    await h.private(ADMIN, "/announce")
+    await h.private(ADMIN, "Завтра собрание")
+    markup = h.api.sent(ADMIN)[-1].reply_markup
+    labels = [b.text for row in markup.inline_keyboard for b in row]
+    assert "🇷🇺 Rus sinflar (1)" in labels and "🇺🇿 O'zbek sinflar (1)" in labels
+    h.api.requests.clear()
+    await h.callback(ADMIN, "ann:lang:1")
+    await h.callback(ADMIN, "ann:send:0")
+    assert [c.chat_id for c in h.api.sent(kind=CopyMessage)] == [-1009999]

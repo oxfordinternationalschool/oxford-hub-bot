@@ -16,7 +16,7 @@ class CallCb(CallbackData, prefix="call"):
 
 
 class AnnCb(CallbackData, prefix="ann"):
-    action: str  # "all" | "grade" | "grp" | "pin" | "send" | "cancel"
+    action: str  # "all" | "lang" (value 1: Russian groups) | "grade" | "grp" | "pin" | "send" | "cancel"
     value: int = 0
 
 
